@@ -1,0 +1,80 @@
+:root {
+  --bg: #f6f5f2;
+  --fg: #1d1c1a;
+  --muted: #6b6862;
+  --line: #dedbd4;
+  --accent: #b4691b;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141413;
+    --fg: #ecebe7;
+    --muted: #9a978f;
+    --line: #2c2b28;
+    --accent: #e8a33d;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; }
+a { color: inherit; }
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 20px;
+}
+.brand { font-weight: 700; text-decoration: none; }
+.site-header nav { display: flex; gap: 18px; }
+.site-header nav a { color: var(--muted); text-decoration: none; }
+.site-header nav a:hover { color: var(--fg); }
+
+main { max-width: 1100px; margin: 0 auto; padding: 0 20px 48px; }
+h1 { margin: 8px 0 4px; font-size: 28px; }
+.lede { max-width: 65ch; margin: 0 0 20px; color: var(--muted); }
+
+.party { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+@media (max-width: 860px) { .party { grid-template-columns: 1fr; } }
+.party-side { display: flex; flex-direction: column; min-height: 360px; border: 1px solid var(--line); border-radius: 10px; }
+.party-side h2 { margin: 0; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.party-members { margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.party-chat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 50vh;
+  margin: 0;
+  padding: 12px 14px;
+  overflow: auto;
+  list-style: none;
+}
+.party-chat b { display: block; font-size: 13px; }
+.party-empty { color: var(--muted); font-size: 14px; }
+.party-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); }
+.party-join { display: flex; flex-direction: column; gap: 14px; max-width: 360px; }
+
+label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 14px; }
+input[type='text'] {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+}
+input[type='text']:focus-visible, button.primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.primary {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
